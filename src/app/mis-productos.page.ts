@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { 
@@ -7,7 +7,7 @@ import {
 } from '@ionic/angular';
 import { Preferences } from '@capacitor/preferences';
 import { addIcons } from 'ionicons';
-import { trashOutline, eyeOutline } from 'ionicons/icons';
+import { trashOutline, eyeOutline, cloudUploadOutline } from 'ionicons/icons';
 
 export interface Producto {
   id: string;
@@ -35,15 +35,19 @@ export interface Producto {
 export class MisProductosPage implements OnInit {
   productos: Producto[] = [];
 
-  constructor() {
-    addIcons({ trashOutline, eyeOutline });
+  constructor(private cdr: ChangeDetectorRef) {
+    addIcons({ trashOutline, eyeOutline, cloudUploadOutline });
   }
 
   ngOnInit() {
-    // No hacemos nada aquí, usamos ionViewWillEnter
+    this.cargarProductos();
+    
+    // Escuchamos cuando la cola automática publique un producto para refrescar la lista
+    window.addEventListener('productoPublicado', () => {
+      this.cargarProductos();
+    });
   }
 
-  // ESTA ES LA MAGIA: se ejecuta CADA VEZ que entras a la pantalla
   async ionViewWillEnter() {
     await this.cargarProductos();
   }
@@ -56,12 +60,27 @@ export class MisProductosPage implements OnInit {
     } else {
       this.productos = [];
     }
+    
+    setTimeout(() => {
+      this.cdr.detectChanges();
+    }, 100); 
+  }
+
+  async enviarACola(id: string) {
+    const productoIndex = this.productos.findIndex(p => p.id === id);
+    if (productoIndex !== -1) {
+      this.productos[productoIndex].estado = 'en_cola';
+      await Preferences.set({ key: 'productos_data', value: JSON.stringify(this.productos) });
+      this.cdr.detectChanges();
+      alert('¡Producto enviado a la cola!');
+    }
   }
 
   async eliminar(id: string) {
     if (confirm('¿Estás seguro de eliminar este producto?')) {
       this.productos = this.productos.filter(p => p.id !== id);
       await Preferences.set({ key: 'productos_data', value: JSON.stringify(this.productos) });
+      this.cdr.detectChanges();
     }
   }
 

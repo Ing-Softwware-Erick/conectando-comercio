@@ -17,7 +17,6 @@
   <ion-list *ngIf="productos.length > 0">
     <ion-item *ngFor="let p of productos" lines="full" class="ion-padding-vertical">
       
-      <!-- Ajustamos el tamaño de la miniatura -->
       <ion-thumbnail slot="start" style="width: 70px; height: 70px; --border-radius: 8px;">
         <img *ngIf="p.imagen" [src]="p.imagen" alt="foto" style="object-fit: cover; width: 100%; height: 100%;">
         <div *ngIf="!p.imagen" style="background: #444; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-size: 10px; color: white;">Sin foto</div>
@@ -26,13 +25,18 @@
       <ion-label class="ion-text-wrap">
         <h2><strong>{{ p.nombre }}</strong></h2>
         <p style="color: var(--ion-color-primary); font-weight: bold; font-size: 0.9rem;">{{ formatearPrecio(p.precio) }}</p>
-        <p style="font-size: 0.8rem;">Estado: {{ p.estado }}</p>
+        <p style="font-size: 0.8rem; color: gray;">Estado: {{ p.estado }}</p>
       </ion-label>
 
       <div slot="end" style="display: flex; flex-direction: column; gap: 0px;">
         <ion-button fill="clear" size="small" color="primary" [routerLink]="['/detalle-producto', p.id]">
           <ion-icon slot="icon-only" name="eye-outline"></ion-icon>
         </ion-button>
+        
+        <ion-button *ngIf="p.estado === 'borrador'" fill="clear" size="small" color="warning" (click)="enviarACola(p.id)">
+          <ion-icon slot="icon-only" name="cloud-upload-outline"></ion-icon>
+        </ion-button>
+        
         <ion-button fill="clear" size="small" color="danger" (click)="eliminar(p.id)">
           <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
         </ion-button>

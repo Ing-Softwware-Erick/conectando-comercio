@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { 
   IonHeader, IonToolbar, IonTitle, IonContent, IonGrid, IonRow, IonCol, 
-  IonCard, IonCardHeader, IonCardTitle, IonIcon 
+  IonCard, IonCardHeader, IonCardTitle, IonIcon, IonButtons, IonButton
 } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import { addCircleOutline, listOutline, personCircleOutline } from 'ionicons/icons';
@@ -16,7 +16,7 @@ import { addCircleOutline, listOutline, personCircleOutline } from 'ionicons/ico
   imports: [
     CommonModule, RouterLink, 
     IonHeader, IonToolbar, IonTitle, IonContent, IonGrid, IonRow, IonCol, 
-    IonCard, IonCardHeader, IonCardTitle, IonIcon
+    IonCard, IonCardHeader, IonCardTitle, IonIcon, IonButtons, IonButton
   ]
 })
 export class DashboardPage {

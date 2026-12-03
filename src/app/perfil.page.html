@@ -1,0 +1,56 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/dashboard"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Mi Perfil</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding" *ngIf="comerciante">
+  <div class="ion-text-center ion-margin-bottom">
+    <ion-icon name="storefront-outline" size="large" color="primary" style="font-size: 80px;"></ion-icon>
+    <h2>{{ comerciante.nombreNegocio }}</h2>
+    <p>{{ comerciante.nombreResponsable }}</p>
+  </div>
+
+  <ion-list>
+    <ion-item>
+      <ion-icon slot="start" name="call-outline" color="primary"></ion-icon>
+      <ion-label>
+        <h3>Teléfono</h3>
+        <p>{{ comerciante.telefono }}</p>
+      </ion-label>
+    </ion-item>
+
+    <ion-item>
+      <ion-icon slot="start" name="mail-outline" color="primary"></ion-icon>
+      <ion-label>
+        <h3>Correo Electrónico</h3>
+        <p>{{ comerciante.correo || 'No registrado' }}</p>
+      </ion-label>
+    </ion-item>
+
+    <ion-item>
+      <ion-icon slot="start" name="document-text-outline" color="primary"></ion-icon>
+      <ion-label>
+        <h3>Documento</h3>
+        <p>{{ comerciante.documento || 'No registrado' }}</p>
+      </ion-label>
+    </ion-item>
+
+    <ion-item>
+      <ion-icon slot="start" name="card-outline" color="primary"></ion-icon>
+      <ion-label>
+        <h3>Información de Pago</h3>
+        <p>{{ comerciante.infoPago || 'No registrada' }}</p>
+      </ion-label>
+    </ion-item>
+  </ion-list>
+</ion-content>
+
+<ion-content class="ion-padding" *ngIf="!comerciante">
+  <div class="ion-text-center">
+    <p>No se encontró información del comerciante.</p>
+  </div>
+</ion-content>

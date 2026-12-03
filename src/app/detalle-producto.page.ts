@@ -56,7 +56,6 @@ export class DetalleProductoPage implements OnInit {
 
   async subirACola() {
     if (this.producto) {
-      // Cambiamos el estado a 'en_cola'
       const { value } = await Preferences.get({ key: 'productos_data' });
       if (value) {
         let lista: Producto[] = JSON.parse(value);
@@ -68,6 +67,27 @@ export class DetalleProductoPage implements OnInit {
           alert('¡Producto enviado a la cola de publicación (RF5)!');
         }
       }
+    }
+  }
+
+  async compartirProducto() {
+    if (!this.producto) return;
+    
+    const textoCompartir = `¡Mira este producto en Conectando Comercio!\n\nProducto: ${this.producto.nombre}\nPrecio: ${this.formatearPrecio(this.producto.precio)}\n\nDescripción: ${this.producto.descripcion}`;
+
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title: this.producto.nombre,
+          text: textoCompartir,
+        });
+      } catch (error) {
+        console.log('Error al compartir', error);
+      }
+    } else {
+      // Si el navegador no soporta compartir nativo, copiamos al portapapeles
+      await navigator.clipboard.writeText(textoCompartir);
+      alert('Información copiada al portapapeles. ¡Ya puedes pegarla donde quieras!');
     }
   }
 }
