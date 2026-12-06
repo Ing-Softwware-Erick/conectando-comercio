@@ -1,0 +1,24 @@
+# Especificar archivos que no quieres que Git trackee
+
+# Dependencias
+/node_modules
+npm-debug.log
+yarn-error.log
+
+# Build
+/www
+/dist
+/.angular
+
+# Entorno
+.env
+
+# Android
+/android/.gradle
+/android/build
+/android/app/build
+/android/local.properties
+/android/.idea
+/android/app/src/main/assets/public
+/android/app/src/main/assets/capacitor.config.json
+/android/app/src/main/assets/capacitor.plugins.json
