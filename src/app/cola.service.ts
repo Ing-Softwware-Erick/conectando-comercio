@@ -44,7 +44,7 @@ export class ColaService {
 
     let productos: Producto[] = JSON.parse(value);
     // Buscamos el primer producto que esté en cola (los más viejos primero)
-    productos.sort((a, b) => a.fechaCreacion - b.fechaCreacion);
+    productos.sort((a, b) => a['fechaCreacion'] - b['fechaCreacion']);
     const index = productos.findIndex(p => p.estado === 'en_cola');
 
     if (index !== -1) {

@@ -1,0 +1,148 @@
+{
+  "hash": "ab19e7e7",
+  "configHash": "18871b79",
+  "lockfileHash": "ea157e08",
+  "browserHash": "6554ee9b",
+  "optimized": {
+    "@angular/common": {
+      "src": "../../../../../../node_modules/@angular/common/fesm2022/common.mjs",
+      "file": "@angular_common.js",
+      "fileHash": "19103025",
+      "needsInterop": false
+    },
+    "@angular/core": {
+      "src": "../../../../../../node_modules/@angular/core/fesm2022/core.mjs",
+      "file": "@angular_core.js",
+      "fileHash": "fabb4708",
+      "needsInterop": false
+    },
+    "@angular/forms": {
+      "src": "../../../../../../node_modules/@angular/forms/fesm2022/forms.mjs",
+      "file": "@angular_forms.js",
+      "fileHash": "0483acf4",
+      "needsInterop": false
+    },
+    "@angular/platform-browser": {
+      "src": "../../../../../../node_modules/@angular/platform-browser/fesm2022/platform-browser.mjs",
+      "file": "@angular_platform-browser.js",
+      "fileHash": "8c2dcc26",
+      "needsInterop": false
+    },
+    "@angular/router": {
+      "src": "../../../../../../node_modules/@angular/router/fesm2022/router.mjs",
+      "file": "@angular_router.js",
+      "fileHash": "127dbdb8",
+      "needsInterop": false
+    },
+    "@capacitor/preferences": {
+      "src": "../../../../../../node_modules/@capacitor/preferences/dist/esm/index.js",
+      "file": "@capacitor_preferences.js",
+      "fileHash": "c2a4983c",
+      "needsInterop": false
+    },
+    "@ionic/angular": {
+      "src": "../../../../../../node_modules/@ionic/angular/dist/standalone/index.js",
+      "file": "@ionic_angular.js",
+      "fileHash": "1a876715",
+      "needsInterop": false
+    },
+    "ionicons": {
+      "src": "../../../../../../node_modules/ionicons/dist/index.js",
+      "file": "ionicons.js",
+      "fileHash": "2b969fdf",
+      "needsInterop": false
+    },
+    "ionicons/icons": {
+      "src": "../../../../../../node_modules/ionicons/icons/index.mjs",
+      "file": "ionicons_icons.js",
+      "fileHash": "51acb62f",
+      "needsInterop": false
+    }
+  },
+  "chunks": {
+    "common-FpVEKu2E": {
+      "file": "common-FpVEKu2E.js",
+      "isDynamicEntry": false
+    },
+    "core-BYwc6X6M": {
+      "file": "core-BYwc6X6M.js",
+      "isDynamicEntry": false
+    },
+    "createObject-vcyYvRbA": {
+      "file": "createObject-vcyYvRbA.js",
+      "isDynamicEntry": false
+    },
+    "dist-Br1uuXdn": {
+      "file": "dist-Br1uuXdn.js",
+      "isDynamicEntry": false
+    },
+    "forms-2JGwkYKl": {
+      "file": "forms-2JGwkYKl.js",
+      "isDynamicEntry": false
+    },
+    "from-GQV2maFo": {
+      "file": "from-GQV2maFo.js",
+      "isDynamicEntry": false
+    },
+    "p-BMPN55of-B4r78Cog": {
+      "file": "p-BMPN55of-B4r78Cog.js",
+      "isDynamicEntry": false
+    },
+    "p-BgjAK-TD-DpLXktNV": {
+      "file": "p-BgjAK-TD-DpLXktNV.js",
+      "isDynamicEntry": false
+    },
+    "p-BumInQYT-LxW2_2kq": {
+      "file": "p-BumInQYT-LxW2_2kq.js",
+      "isDynamicEntry": false
+    },
+    "p-C5zGntuD-DE4FFvdW": {
+      "file": "p-C5zGntuD-DE4FFvdW.js",
+      "isDynamicEntry": true
+    },
+    "p-C8n1kmjg-8bAu4zfl": {
+      "file": "p-C8n1kmjg-8bAu4zfl.js",
+      "isDynamicEntry": true
+    },
+    "p-CmDwAGfM-DlKlhGyk": {
+      "file": "p-CmDwAGfM-DlKlhGyk.js",
+      "isDynamicEntry": true
+    },
+    "p-CyKwPay6-CVToOkf_": {
+      "file": "p-CyKwPay6-CVToOkf_.js",
+      "isDynamicEntry": false
+    },
+    "p-D0YpjgON-CQ6tjdDc": {
+      "file": "p-D0YpjgON-CQ6tjdDc.js",
+      "isDynamicEntry": false
+    },
+    "p-DWh32GVO-8eFbA4va": {
+      "file": "p-DWh32GVO-8eFbA4va.js",
+      "isDynamicEntry": true
+    },
+    "p-ZjP4CjeZ-B7n67IAv": {
+      "file": "p-ZjP4CjeZ-B7n67IAv.js",
+      "isDynamicEntry": false
+    },
+    "p-vBBGetx6-DkFgFL0G": {
+      "file": "p-vBBGetx6-DkFgFL0G.js",
+      "isDynamicEntry": false
+    },
+    "platform-browser-CL95aoGQ": {
+      "file": "platform-browser-CL95aoGQ.js",
+      "isDynamicEntry": false
+    },
+    "router-DGSzcyBZ": {
+      "file": "router-DGSzcyBZ.js",
+      "isDynamicEntry": false
+    },
+    "standalone-BilmMQYq": {
+      "file": "standalone-BilmMQYq.js",
+      "isDynamicEntry": false
+    },
+    "web-CAPqHzGF": {
+      "file": "web-CAPqHzGF.js",
+      "isDynamicEntry": true
+    }
+  }
+}
